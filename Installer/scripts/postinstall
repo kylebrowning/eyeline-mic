@@ -1,0 +1,7 @@
+#!/bin/sh
+# Restarts the Core Audio server, so that it loads the new plug-in.
+# The installer runs this script as root after it copies the plug-in.
+# Audio on the Mac stops for a few seconds. launchd starts coreaudiod again.
+
+/usr/bin/killall coreaudiod 2>/dev/null
+exit 0

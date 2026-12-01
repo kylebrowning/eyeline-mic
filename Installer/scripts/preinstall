@@ -1,0 +1,6 @@
+#!/bin/sh
+# Removes an earlier copy of the plug-in, so that no old file stays in the bundle.
+# The installer runs this script as root before it copies the new plug-in.
+
+/bin/rm -rf "/Library/Audio/Plug-Ins/HAL/EyelineAudio.driver"
+exit 0

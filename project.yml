@@ -1,0 +1,58 @@
+# Generate EyelineMic.xcodeproj with `xcodegen generate`. Do not edit the project file by hand.
+name: EyelineMic
+options:
+  bundleIdPrefix: com.grasscove
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: ABBM6U9RM5
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+targets:
+  # The plug-in bundle. Core Audio loads it from /Library/Audio/Plug-Ins/HAL.
+  # Do not change the bundle ID. The Eyeline Mac app finds the plug-in by this bundle ID.
+  EyelineAudio:
+    type: bundle
+    platform: macOS
+    sources:
+      - path: Sources
+    dependencies:
+      - sdk: CoreAudio.framework
+      - sdk: CoreFoundation.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grasscove.eyeline.mac.audio
+        PRODUCT_NAME: EyelineAudio
+        WRAPPER_EXTENSION: driver
+        GCC_C_LANGUAGE_STANDARD: gnu17
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+      configs:
+        Release:
+          # A release runs on Apple silicon and on Intel Macs.
+          ARCHS: "arm64 x86_64"
+          ONLY_ACTIVE_ARCH: NO
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Eyeline Mic
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundlePackageType: BNDL
+        NSHumanReadableCopyright: Copyright 2026 Grasscove LLC. MIT License.
+        CFPlugInDynamicRegistration: NO
+        CFPlugInFactories:
+          73D66505-FD97-47E0-943C-5DFE21FCE2E5: EyelineAudio_Create
+        CFPlugInTypes:
+          443ABAB8-E7B3-491A-B985-BEB9187030DB: [73D66505-FD97-47E0-943C-5DFE21FCE2E5]
+
+schemes:
+  EyelineMic:
+    build:
+      targets:
+        EyelineAudio: all
