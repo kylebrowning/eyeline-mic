@@ -49,7 +49,7 @@ enum {
 
 #define kDeviceUID "com.grasscove.eyeline.mac.audio.device"
 #define kDeviceModelUID "com.grasscove.eyeline.mac.audio.model"
-#define kManufacturer "Grass Cove"
+#define kManufacturer "Grasscove"
 #define kDefaultDeviceName "Eyeline Mic"
 
 // The number of frames between two zero time stamps. It is the size of the ring that the host assumes.
